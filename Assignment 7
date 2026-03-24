@@ -1,0 +1,52 @@
+import java.util.Scanner;
+
+public class GradeByBestScore {
+
+    public static void main(String[] args) {
+
+        // STEP 1
+        Scanner input = new Scanner(System.in);
+
+        // STEP 2
+        System.out.print("Enter the number of students: ");
+        int n = input.nextInt();
+
+        // STEP 3
+        int[] scores = new int[n];
+
+        // STEP 4
+        System.out.print("Enter " + n + " scores: ");
+        for (int i = 0; i < n; i++) {
+            scores[i] = input.nextInt();
+        }
+
+        // STEP 5
+        int best = scores[0];
+        for (int i = 1; i < scores.length; i++) {
+            if (scores[i] > best) {
+                best = scores[i];
+            }
+        }
+
+        // STEP 6
+        for (int i = 0; i < scores.length; i++) {
+            char grade;
+
+            if (scores[i] >= best - 10)
+                grade = 'A';
+            else if (scores[i] >= best - 20)
+                grade = 'B';
+            else if (scores[i] >= best - 30)
+                grade = 'C';
+            else if (scores[i] >= best - 40)
+                grade = 'D';
+            else
+                grade = 'F';
+
+            System.out.println("Student " + i + " score is " + scores[i] + " and grade is " + grade);
+        }
+
+        // STEP 7
+        input.close();
+    }
+}
